@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: namoz-server
+    runtime: node
+    plan: free
+    buildCommand: "echo ok"
+    startCommand: node server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: DEV_MODE
+        value: "false"
+      - key: ESKIZ_EMAIL
+        sync: false
+      - key: ESKIZ_PASSWORD
+        sync: false
+      - key: ESKIZ_FROM
+        value: "4546"
+      - key: SMS_TEXT
+        value: "Kunlik amallar ilovasiga kirish kodi: {code}"
